@@ -1218,25 +1218,26 @@
     </div>
   </footer>
 
-  <!-- PIN Login Modal -->
+  <!-- Supabase owner login -->
   <div class="modal-backdrop" id="login-modal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
         <h3 class="modal-title" id="login-title">Вход для владельца</h3>
         <button type="button" class="btn btn-ghost btn-sm" id="close-login">✕</button>
       </div>
-      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:16px;">
-        Введите PIN-код владельца (по умолчанию <strong style="color:#fff;">1234</strong>) или используйте быстрый вход.
-      </p>
-      <div class="error-msg" id="login-error">Неверный PIN-код</div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:16px;">Войдите по email и паролю аккаунта администратора.</p>
+      <div class="error-msg" id="login-error">Не удалось войти. Проверьте email и пароль.</div>
       <form id="login-form">
         <div class="field">
-          <label for="pin-input">PIN-код</label>
-          <input id="pin-input" class="input" type="password" inputmode="numeric" placeholder="••••" maxlength="12" required />
+          <label for="login-email">Email</label>
+          <input id="login-email" class="input" type="email" autocomplete="username" value="davidyash428@gmail.com" required />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:10px;">Войти</button>
+        <div class="field">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" class="input" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Войти</button>
       </form>
-      <button type="button" class="btn btn-outline" id="demo-login-btn" style="width:100%;">Быстрый вход (демо)</button>
     </div>
   </div>
 
@@ -1434,22 +1435,19 @@
 
   <div class="toast-wrap" id="toast-wrap"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
       "use strict";
 
-      const OWNER_PIN = "1234";
-      const STORAGE_KEY = "shaurma_klenovo_v9";
-      const memoryFallback = {};
+      const SUPABASE_URL = "https://gqdqgctoocyoutreswcz.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AysVWHgUIKJWMOxZFiH3Uw_w8s9_8Ij";
+      const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      let dataReady = false;
 
-      const SafeStorage = {
-        get(key) {
-          try { return window.localStorage.getItem(key); } catch (e) { return memoryFallback[key] || null; }
-        },
-        set(key, val) {
-          try { window.localStorage.setItem(key, val); } catch (e) { memoryFallback[key] = val; }
-        }
-      };
+      function uuid() {
+        return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c === "x" ? r : (r&3|8)).toString(16); });
+      }
 
       /* Monochrome SVG illustrations */
       function makeDishSvg(label, glyph) {
@@ -1578,41 +1576,6 @@
           weight: "320 г",
           description: "Хрустящее куриное филе в панировке, салат айсберг, свежий томат и нежный сливочный соус.",
           image: SVG_BURGER
-        }
-      ];
-
-      const DEFAULT_REVIEWS = [
-        {
-          id: "rev_1",
-          author: "Дмитрий",
-          rating: 5,
-          text: "Лучшая шаурма в Кленово. Лаваш хрустит, мяса не жалеют, соус отличный!",
-          status: "approved",
-          createdAt: Date.now() - 86400000 * 3
-        },
-        {
-          id: "rev_2",
-          author: "Марина",
-          rating: 5,
-          text: "Брали хачапури по-аджарски и бургер Кленово Блэк. Всё горячее, сочное и очень вкусное.",
-          status: "approved",
-          createdAt: Date.now() - 86400000
-        },
-        {
-          id: "rev_3",
-          author: "Игорь",
-          rating: 5,
-          text: "Сырная шаурма просто топ, заезжаю после работы каждую неделю.",
-          status: "pending",
-          createdAt: Date.now() - 7200000
-        },
-        {
-          id: "rev_4",
-          author: "PromoBot",
-          rating: 1,
-          text: "Заходите на сайт с дешёвыми билетами и скидками 90%!!!",
-          status: "pending",
-          createdAt: Date.now() - 3600000
         }
       ];
 
@@ -1768,37 +1731,70 @@
         });
       }
 
-      function saveData() {
-        SafeStorage.set(STORAGE_KEY, JSON.stringify({
-          phone: state.phone,
-          categories: state.categories,
-          menu: state.menu,
-          reviews: state.reviews,
-          socials: state.socials
-        }));
+      async function uploadMenuImage(dataUrl) {
+        if (!dataUrl || !dataUrl.startsWith("data:image/")) return dataUrl || null;
+        const blob = await (await fetch(dataUrl)).blob();
+        const path = `${uuid()}.jpg`;
+        const { error } = await supabase.storage.from("menu-images").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+        if (error) throw error;
+        const { data } = supabase.storage.from("menu-images").getPublicUrl(path);
+        return data.publicUrl;
       }
 
-      function loadData() {
-        const raw = SafeStorage.get(STORAGE_KEY);
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-              state.categories = parsed.categories;
-              state.menu = Array.isArray(parsed.menu) ? parsed.menu : [...DEFAULT_MENU];
-              state.reviews = Array.isArray(parsed.reviews) ? parsed.reviews : [...DEFAULT_REVIEWS];
-              state.socials = Array.isArray(parsed.socials) ? parsed.socials : [...DEFAULT_SOCIALS];
-              state.phone = parsed.phone || DEFAULT_PHONE;
-              return;
-            }
-          } catch (e) {}
+      async function saveData() {
+        if (!dataReady) return;
+        try {
+          const rows = [];
+          for (let i = 0; i < state.menu.length; i++) {
+            const d = state.menu[i];
+            d.id = d.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.id) ? d.id : uuid();
+            if (d.image && d.image.startsWith("data:image/")) d.image = await uploadMenuImage(d.image);
+            rows.push({ id: d.id, name: d.name, description: d.description || "", price: Number(d.price), category: getCatName(d.categoryId) || "Шаурма", image_url: d.image || null, weight: d.weight || null, sort_order: i, is_available: true });
+          }
+          if (rows.length) {
+            const { error: menuError } = await supabase.from("menu_items").upsert(rows, { onConflict: "id" });
+            if (menuError) throw menuError;
+          }
+          const { error: settingsError } = await supabase.from("site_settings").update({ phone: state.phone, socials: state.socials, categories: state.categories, updated_at: new Date().toISOString() }).eq("id", 1);
+          if (settingsError) throw settingsError;
+        } catch (err) {
+          console.error("Supabase save error:", err);
+          toast("Не удалось сохранить изменения: " + (err.message || "ошибка базы"));
         }
-        state.categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
-        state.menu = DEFAULT_MENU.map((m) => ({ ...m }));
-        state.reviews = DEFAULT_REVIEWS.map((r) => ({ ...r }));
-        state.socials = DEFAULT_SOCIALS.map((s) => ({ ...s }));
-        state.phone = DEFAULT_PHONE;
-        saveData();
+      }
+
+      async function loadData() {
+        try {
+          const [{ data: settings, error: settingsError }, { data: menuRows, error: menuError }] = await Promise.all([
+            supabase.from("site_settings").select("phone,socials,categories").eq("id", 1).maybeSingle(),
+            supabase.from("menu_items").select("*").eq("is_available", true).order("sort_order")
+          ]);
+          if (settingsError) throw settingsError;
+          if (menuError) throw menuError;
+          state.categories = settings && Array.isArray(settings.categories) && settings.categories.length ? settings.categories : DEFAULT_CATEGORIES.map(c => ({...c}));
+          state.phone = settings?.phone || DEFAULT_PHONE;
+          state.socials = Array.isArray(settings?.socials) ? settings.socials : DEFAULT_SOCIALS.map(x => ({...x}));
+          state.menu = (menuRows || []).map((r) => {
+            let cat = state.categories.find(c => c.name === r.category);
+            if (!cat) { cat = { id: "cat_" + uuid(), name: r.category || "Шаурма" }; state.categories.push(cat); }
+            return { id: r.id, categoryId: cat.id, name: r.name, price: Number(r.price), weight: r.weight || "", description: r.description || "", image: r.image_url || SVG_SHAWARMA };
+          });
+          if (!state.menu.length) state.menu = DEFAULT_MENU.map(m => ({...m, id: uuid()}));
+          const { data: reviews, error: reviewError } = await supabase.from("reviews").select("id,author_name,rating,message,status,created_at").order("created_at", { ascending: false });
+          if (!reviewError) state.reviews = (reviews || []).map(r => ({ id:r.id, author:r.author_name, rating:r.rating, text:r.message, status:r.status, createdAt:new Date(r.created_at).getTime() }));
+          dataReady = true;
+          if (!menuRows || !menuRows.length) await saveData();
+          renderAll();
+        } catch (err) {
+          console.error("Supabase load error:", err);
+          state.categories = DEFAULT_CATEGORIES.map(c => ({...c}));
+          state.menu = DEFAULT_MENU.map(m => ({...m, id: uuid()}));
+          state.reviews = [];
+          state.socials = DEFAULT_SOCIALS.map(x => ({...x}));
+          state.phone = DEFAULT_PHONE;
+          renderAll();
+          toast("Не удалось загрузить данные из базы. Проверьте подключение Supabase.");
+        }
       }
 
       function getCatName(catId) {
@@ -2124,27 +2120,18 @@
       });
 
       /* Public review submit */
-      $("#review-form").addEventListener("submit", (e) => {
+      $("#review-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const author = $("#rev-name").value.trim();
-        const text = $("#rev-text").value.trim();
-        if (!author || !text) return;
-        state.reviews.unshift({
-          id: "rev_" + Date.now(),
-          author,
-          rating: selectedRating,
-          text,
-          status: "pending",
-          createdAt: Date.now()
-        });
-        saveData();
-        renderAll();
+        const message = $("#rev-text").value.trim();
+        if (!author || !message) return;
+        const { error } = await supabase.from("reviews").insert({ author_name: author, rating: selectedRating, message, status: "pending" });
+        if (error) { toast("Не удалось отправить отзыв. Попробуйте позже."); console.error(error); return; }
         e.target.reset();
         selectedRating = 5;
-        document.querySelectorAll("#rating-picker .star-btn").forEach((b) => {
-          b.classList.toggle("active", Number(b.dataset.rate) === 5);
-        });
+        document.querySelectorAll("#rating-picker .star-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.rate) === 5));
         toast("Отзыв отправлен на модерацию");
+        await loadData();
       });
 
       /* Modals & Auth */
@@ -2154,9 +2141,9 @@
           return;
         }
         $("#login-error").classList.remove("show");
-        $("#pin-input").value = "";
+        $("#login-password").value = "";
         $("#login-modal").classList.add("open");
-        $("#pin-input").focus();
+        $("#login-email").focus();
       }
 
       function closeLoginModal() {
@@ -2178,20 +2165,22 @@
         if (e.target === $("#login-modal")) closeLoginModal();
       });
 
-      $("#login-form").addEventListener("submit", (e) => {
+      $("#login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        if ($("#pin-input").value.trim() === OWNER_PIN) {
-          state.isAuthed = true;
-          closeLoginModal();
-          openAdminModal();
-        } else {
+        const email = $("#login-email").value.trim();
+        const password = $("#login-password").value;
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error || !data.user) { $("#login-error").textContent = "Неверный email или пароль."; $("#login-error").classList.add("show"); return; }
+        const { data: role, error: roleError } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id).maybeSingle();
+        if (roleError || !role || role.role !== "admin") {
+          await supabase.auth.signOut();
+          $("#login-error").textContent = "У этого аккаунта нет прав администратора.";
           $("#login-error").classList.add("show");
+          return;
         }
-      });
-
-      $("#demo-login-btn").addEventListener("click", () => {
         state.isAuthed = true;
         closeLoginModal();
+        await loadData();
         openAdminModal();
       });
 
@@ -2200,8 +2189,9 @@
         if (e.target === $("#admin-modal")) closeAdminModal();
       });
 
-      $("#logout-btn").addEventListener("click", () => {
+      $("#logout-btn").addEventListener("click", async () => {
         state.isAuthed = false;
+        await supabase.auth.signOut();
         closeAdminModal();
         toast("Вы вышли из профиля");
       });
@@ -2267,6 +2257,8 @@
       $("#confirm-del-cat").addEventListener("click", () => {
         if (state.categories.length <= 1) return;
         const catId = $("#add-cat").value;
+        const removedIds = state.menu.filter((d) => d.categoryId === catId).map(d => d.id);
+        if (removedIds.length) supabase.from("menu_items").delete().in("id", removedIds).then(({error}) => { if (error) toast("Ошибка удаления блюд раздела"); });
         state.menu = state.menu.filter((d) => d.categoryId !== catId);
         state.categories = state.categories.filter((c) => c.id !== catId);
         if (state.activeCategoryId === catId) {
@@ -2439,6 +2431,7 @@
         }
         if (action === "confirm-del-dish") {
           state.deleteConfirmDishId = null;
+          supabase.from("menu_items").delete().eq("id", id).then(({error}) => { if (error) toast("Ошибка удаления блюда"); });
           state.menu = state.menu.filter((d) => d.id !== id);
           saveData();
           renderAll();
@@ -2446,19 +2439,18 @@
         }
 
         if (action === "approve-rev") {
-          const r = state.reviews.find((x) => x.id === id);
-          if (r) {
-            r.status = "approved";
-            saveData();
-            renderAll();
-            toast("Отзыв опубликован на сайте");
-          }
+          (async () => {
+            const { error } = await supabase.from("reviews").update({ status: "approved" }).eq("id", id);
+            if (error) { toast("Не удалось опубликовать отзыв"); return; }
+            await loadData(); toast("Отзыв опубликован на сайте");
+          })();
         }
         if (action === "reject-rev") {
-          state.reviews = state.reviews.filter((x) => x.id !== id);
-          saveData();
-          renderAll();
-          toast("Отзыв удалён");
+          (async () => {
+            const { error } = await supabase.from("reviews").delete().eq("id", id);
+            if (error) { toast("Не удалось удалить отзыв"); return; }
+            await loadData(); toast("Отзыв удалён");
+          })();
         }
 
         if (action === "edit-social") {
@@ -2520,9 +2512,17 @@
         }
       });
 
-      /* Init */
-      loadData();
-      renderAll();
+      /* Init: restore session, verify admin role, load shared data */
+      (async () => {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const user = sessionData?.session?.user;
+        if (user) {
+          const { data: role } = await supabase.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
+          state.isAuthed = !!role && role.role === "admin";
+          if (!state.isAuthed) await supabase.auth.signOut();
+        }
+        await loadData();
+      })();
     })();
   </script>
 </body>
