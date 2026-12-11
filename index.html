@@ -2170,21 +2170,52 @@
 
       $("#login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const errorBox = $("#login-error");
+        const submitButton = $("#login-form").querySelector('button[type="submit"]');
+        const originalLabel = submitButton.textContent;
         const email = $("#login-email").value.trim();
         const password = $("#login-password").value;
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error || !data.user) { $("#login-error").textContent = "Неверный email или пароль."; $("#login-error").classList.add("show"); return; }
-        const { data: role, error: roleError } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id).maybeSingle();
-        if (roleError || !role || role.role !== "admin") {
-          await supabase.auth.signOut();
-          $("#login-error").textContent = "У этого аккаунта нет прав администратора.";
-          $("#login-error").classList.add("show");
+        errorBox.classList.remove("show");
+        if (!window.supabase || !supabase) {
+          errorBox.textContent = "Не загрузился модуль авторизации. Откройте сайт в обычном браузере и обновите страницу.";
+          errorBox.classList.add("show");
           return;
         }
-        state.isAuthed = true;
-        closeLoginModal();
-        await loadData();
-        openAdminModal();
+        submitButton.disabled = true;
+        submitButton.textContent = "Проверяем вход…";
+        try {
+          const authResult = await Promise.race([
+            supabase.auth.signInWithPassword({ email, password }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("TIMEOUT")), 15000))
+          ]);
+          const { data, error } = authResult;
+          if (error || !data.user) {
+            errorBox.textContent = error?.message || "Не удалось войти. Проверьте email и пароль.";
+            errorBox.classList.add("show");
+            return;
+          }
+          const { data: role, error: roleError } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id).maybeSingle();
+          if (roleError) throw roleError;
+          if (!role || role.role !== "admin") {
+            await supabase.auth.signOut();
+            errorBox.textContent = "Вход выполнен, но у этого аккаунта нет прав администратора.";
+            errorBox.classList.add("show");
+            return;
+          }
+          state.isAuthed = true;
+          await loadData();
+          closeLoginModal();
+          openAdminModal();
+        } catch (err) {
+          console.error("Admin sign-in failed:", err);
+          errorBox.textContent = err?.message === "TIMEOUT"
+            ? "Сервер долго не отвечает. Проверьте интернет и попробуйте ещё раз."
+            : (err?.message || "Ошибка подключения. Обновите страницу и попробуйте снова.");
+          errorBox.classList.add("show");
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = originalLabel;
+        }
       });
 
       $("#close-admin").addEventListener("click", closeAdminModal);
