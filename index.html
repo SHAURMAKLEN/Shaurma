@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ШАУРМА КЛЕНОВО — Премиальный стритфуд</title>
+  <meta name="description" content="ШАУРМА КЛЕНОВО — авторская шаурма, пицца, хачапури и бургеры в Кленово. Актуальное меню, отзывы гостей и контакты." />
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-elev: #0a0a0a;
+      --card: #111111;
+      --card-hover: #171717;
+      --border: #222222;
+      --border-strong: #383838;
+      --text: #ffffff;
+      --text-muted: #9e9e9e;
+      --text-dim: #666666;
+      --accent: #ffffff;
+      --accent-text: #000000;
+      --danger: #e5484d;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --pad-x: clamp(16px, 3vw, 48px);
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Full-width Edge-to-Edge container */
+    .container {
+      width: 100%;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      letter-spacing: 0.03em;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform 0.12s ease, opacity var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #e6e6e6;
+      border-color: #e6e6e6;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #161616;
+      border-color: var(--text);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text);
+      background: #141414;
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: #ff6b6b;
+      border-color: rgba(229, 72, 77, 0.45);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(229, 72, 77, 0.14);
+      border-color: #ff6b6b;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    /* Compact Clean Hero (no buttons, no stats/address card) */
+    .hero {
+      padding: clamp(32px, 4.5vw, 56px) 0 clamp(28px, 3.5vw, 44px);
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(50% 90% at 85% 0%, rgba(255, 255, 255, 0.055), transparent 70%),
+        linear-gradient(180deg, #050505 0%, #000000 100%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      max-width: 20ch;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(40px, 5vw, 72px) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 58ch;
+      font-size: 0.94rem;
+    }
+
+    /* Category Pills */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 26px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .cat-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .cat-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .cat-btn.active {
+      background: var(--text);
+      color: #000000;
+      border-color: var(--text);
+    }
+
+    /* Full-width Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .dish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .dish-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .dish-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #080808;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dish-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .dish-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .dish-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dish-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dish-cat-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #1b1b1b;
+      color: #d8d8d8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .dish-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .dish-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dish-weight-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #181818;
+      border: 1px solid var(--border-strong);
+      color: #e0e0e0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .dish-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 58ch;
+      flex: 1;
+    }
+
+    .dish-footer {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dish-want-btn {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.12s ease;
+    }
+
+    .dish-want-btn:hover {
+      background: #e6e6e6;
+    }
+
+    .dish-want-btn:active {
+      transform: scale(0.985);
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 52px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    /* Reviews */
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+      gap: clamp(24px, 3vw, 40px);
+      align-items: start;
+    }
+
+    .reviews-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .review-date {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .stars {
+      letter-spacing: 0.12em;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    .review-form-card {
+      position: sticky;
+      top: 94px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .review-form-card h3 {
+      font-size: 1.14rem;
+      margin-bottom: 6px;
+    }
+
+    .review-form-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      background: #070707;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--text);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .rating-picker {
+      display: flex;
+      gap: 8px;
+    }
+
+    .star-btn {
+      flex: 1;
+      padding: 9px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #070707;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .star-btn.active {
+      background: var(--text);
+      color: #000000;
+      border-color: var(--text);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .contacts-grid.highlight-pulse .contact-card {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 28px rgba(255, 255, 255, 0.14);
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .contact-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .contact-val a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .socials-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #080808;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .social-chip:hover {
+      background: var(--text);
+      color: #000000;
+      border-color: var(--text);
+    }
+
+    .social-chip svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 26px 0;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #0d0d0d;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 26px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-wide {
+      max-width: 980px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #080808;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #000000;
+      border-color: var(--text);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .tab-badge {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #000000;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .admin-body {
+      padding: 24px;
+      overflow-y: auto;
+      max-height: calc(92vh - 140px);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .cat-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .cat-controls .select {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .inline-box {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #070707;
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .inline-box.open {
+      display: flex;
+    }
+
+    .dropzone {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #070707;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--text);
+      background: #121212;
+    }
+
+    .dropzone-preview {
+      margin-top: 12px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .dropzone-preview.show {
+      display: flex;
+    }
+
+    .dropzone-preview img {
+      width: 96px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .admin-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .admin-item {
+      background: #111111;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .admin-thumb {
+      width: 68px;
+      height: 51px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .admin-item-info {
+      min-width: 0;
+    }
+
+    .admin-item-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .admin-item-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #080808;
+      margin-bottom: 14px;
+    }
+
+    .social-preview-box svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .social-edit-row {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+    }
+
+    .divider-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin: 24px 0 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .panel-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #080808;
+      margin-bottom: 20px;
+    }
+
+    .panel-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 150;
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #ffffff;
+      color: #000000;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .reviews-layout {
+        grid-template-columns: 1fr;
+      }
+      .review-form-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        display: none;
+      }
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-body {
+        padding: 16px;
+      }
+      .modal-head, .admin-tabs {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">ШК</span>
+        <span>ШАУРМА КЛЕНОВО</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#menu">Меню</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="open-profile-btn">
+          <span>Профиль</span>
+          <span class="badge-count" id="header-pending-badge" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Clean Compact Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span>Кленово • Ежедневно 10:00 — 23:00</span>
+        </div>
+        <h1>ШАУРМА КЛЕНОВО</h1>
+        <p class="hero-lead">
+          Авторская шаурма на углях, горячая пицца, хрустящие хачапури и сочные бургеры. Готовим при вас из свежих продуктов каждый день.
+        </p>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Кухня</div>
+            <h2 class="section-title">Наше меню</h2>
+          </div>
+          <p class="section-desc">Выберите раздел или смотрите все позиции сразу.</p>
+        </div>
+
+        <div class="cat-bar" id="category-bar" role="tablist" aria-label="Категории меню"></div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Обратная связь</div>
+            <h2 class="section-title">Отзывы гостей</h2>
+          </div>
+          <p class="section-desc">Каждый отзыв проходит проверку владельца перед публикацией.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-list" id="reviews-list"></div>
+
+          <div class="review-form-card">
+            <h3>Оставить отзыв</h3>
+            <p>Поделитесь впечатлением — ваш отзыв появится на сайте после модерации.</p>
+            <form id="review-form">
+              <div class="field">
+                <label for="rev-name">Ваше имя</label>
+                <input id="rev-name" class="input" type="text" placeholder="Например, Алексей" maxlength="60" required />
+              </div>
+              <div class="field">
+                <label>Оценка</label>
+                <div class="rating-picker" id="rating-picker">
+                  <button type="button" class="star-btn" data-rate="1">1 ★</button>
+                  <button type="button" class="star-btn" data-rate="2">2 ★</button>
+                  <button type="button" class="star-btn" data-rate="3">3 ★</button>
+                  <button type="button" class="star-btn" data-rate="4">4 ★</button>
+                  <button type="button" class="star-btn active" data-rate="5">5 ★</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rev-text">Ваш отзыв</label>
+                <textarea id="rev-text" class="textarea" placeholder="Что пробовали и как вам вкус?" maxlength="500" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Отправить отзыв</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Локация и связь</div>
+            <h2 class="section-title">Контакты</h2>
+          </div>
+          <p class="section-desc">Позвоните для предзаказа или напишите нам в соцсетях.</p>
+        </div>
+
+        <div class="contacts-grid" id="contacts-grid">
+          <div class="contact-card">
+            <div class="contact-label">Адрес</div>
+            <div class="contact-val">с. Кленово, Центральная ул., 14</div>
+            <div class="contact-sub">Удобный подъезд и парковка рядом</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Режим работы</div>
+            <div class="contact-val">Ежедневно 10:00 — 23:00</div>
+            <div class="contact-sub">Без перерывов и выходных</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Телефон</div>
+            <div class="contact-val"><a id="contact-phone-link" href="tel:+79991234567">+7 (999) 123-45-67</a></div>
+            <div class="contact-sub">Нажмите, чтобы позвонить и оформить заказ</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Социальные сети</div>
+            <div class="socials-wrap" id="public-socials"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 ШАУРМА КЛЕНОВО</div>
+      <div>Все права защищены</div>
+    </div>
+  </footer>
+
+  <!-- PIN Login Modal -->
+  <div class="modal-backdrop" id="login-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 class="modal-title" id="login-title">Вход для владельца</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-login">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:16px;">
+        Введите PIN-код владельца (по умолчанию <strong style="color:#fff;">1234</strong>) или используйте быстрый вход.
+      </p>
+      <div class="error-msg" id="login-error">Неверный PIN-код</div>
+      <form id="login-form">
+        <div class="field">
+          <label for="pin-input">PIN-код</label>
+          <input id="pin-input" class="input" type="password" inputmode="numeric" placeholder="••••" maxlength="12" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:10px;">Войти</button>
+      </form>
+      <button type="button" class="btn btn-outline" id="demo-login-btn" style="width:100%;">Быстрый вход (демо)</button>
+    </div>
+  </div>
+
+  <!-- Owner Profile Modal -->
+  <div class="modal-backdrop" id="admin-modal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="modal-head">
+        <h3 class="modal-title" id="admin-title">Профиль владельца</h3>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Выйти</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-admin">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="add">Добавить меню</button>
+        <button type="button" class="tab-btn" data-tab="edit">Изменить меню</button>
+        <button type="button" class="tab-btn" data-tab="delete">Удалить меню</button>
+        <button type="button" class="tab-btn" data-tab="mod">
+          Модерация
+          <span class="tab-badge" id="tab-pending-badge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="socials">Соцсети и телефон</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- TAB 1: ADD MENU + CATEGORIES -->
+        <div class="tab-pane active" id="pane-add">
+          <form id="add-dish-form">
+            <div class="field">
+              <label for="add-cat">Подкатегория меню</label>
+              <div class="cat-controls">
+                <select id="add-cat" class="select" required></select>
+                <button type="button" class="btn btn-outline btn-sm" id="toggle-add-cat">+ Раздел</button>
+                <button type="button" class="btn btn-danger btn-sm" id="toggle-del-cat">Удалить раздел</button>
+              </div>
+
+              <!-- Inline Add Category -->
+              <div class="inline-box" id="add-cat-box">
+                <input type="text" id="new-cat-name" class="input" placeholder="Например: Напитки, Соусы, Снеки" style="flex:1;min-width:180px;" maxlength="40" />
+                <button type="button" class="btn btn-primary btn-sm" id="confirm-add-cat">Создать</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cancel-add-cat">Отмена</button>
+              </div>
+
+              <!-- Inline Delete Category -->
+              <div class="inline-box" id="del-cat-box">
+                <span id="del-cat-msg" style="font-size:0.86rem;color:var(--text-muted);flex:1;"></span>
+                <button type="button" class="btn btn-danger btn-sm" id="confirm-del-cat">Подтвердить удаление</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cancel-del-cat">Отмена</button>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="add-name">Название блюда</label>
+                <input id="add-name" class="input" type="text" placeholder="Классическая на углях" maxlength="80" required />
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="add-price">Цена (₽)</label>
+                  <input id="add-price" class="input" type="number" min="1" step="1" placeholder="290" required />
+                </div>
+                <div class="field">
+                  <label for="add-weight">Граммовка / размер</label>
+                  <input id="add-weight" class="input" type="text" placeholder="420 г или 32 см" maxlength="30" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="add-desc">Описание блюда</label>
+              <textarea id="add-desc" class="textarea" placeholder="Состав, соус, особенности приготовления..." maxlength="400" required></textarea>
+            </div>
+
+            <div class="field">
+              <label>Фотография блюда (высокое качество до 1000px)</label>
+              <div class="dropzone" id="add-dropzone">
+                <input type="file" id="add-photo-input" accept="image/*" hidden />
+                <div style="font-size:0.9rem;color:var(--text-muted);">Нажмите или перетащите фото сюда (JPG, PNG, WebP)</div>
+                <div class="dropzone-preview" id="add-photo-preview">
+                  <img id="add-preview-img" src="" alt="Предпросмотр" />
+                  <div style="flex:1;">
+                    <div id="add-preview-info" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;"></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="clear-add-photo">Убрать фото</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Добавить блюдо в меню</button>
+          </form>
+        </div>
+
+        <!-- TAB 2: EDIT MENU -->
+        <div class="tab-pane" id="pane-edit">
+          <div class="field" style="max-width:320px;">
+            <label for="edit-filter-cat">Фильтр по разделу</label>
+            <select id="edit-filter-cat" class="select"></select>
+          </div>
+
+          <form id="edit-dish-form" class="panel-box" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <strong>Редактирование блюда</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="cancel-edit-dish">Отмена</button>
+            </div>
+            <input type="hidden" id="edit-id" />
+            <div class="row-2">
+              <div class="field">
+                <label for="edit-cat">Раздел</label>
+                <select id="edit-cat" class="select" required></select>
+              </div>
+              <div class="field">
+                <label for="edit-name">Название</label>
+                <input id="edit-name" class="input" type="text" required />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="edit-price">Цена (₽)</label>
+                <input id="edit-price" class="input" type="number" min="1" required />
+              </div>
+              <div class="field">
+                <label for="edit-weight">Граммовка / размер</label>
+                <input id="edit-weight" class="input" type="text" placeholder="420 г" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="edit-desc">Описание</label>
+              <textarea id="edit-desc" class="textarea" required></textarea>
+            </div>
+            <div class="field">
+              <label>Заменить фото (необязательно)</label>
+              <div class="dropzone" id="edit-dropzone">
+                <input type="file" id="edit-photo-input" accept="image/*" hidden />
+                <div style="font-size:0.86rem;color:var(--text-muted);">Нажмите или перетащите новое фото</div>
+                <div class="dropzone-preview" id="edit-photo-preview">
+                  <img id="edit-preview-img" src="" alt="Предпросмотр" />
+                  <div style="flex:1;">
+                    <div id="edit-preview-info" style="font-size:0.82rem;color:var(--text-muted);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+          </form>
+
+          <div class="admin-list" id="edit-dish-list"></div>
+        </div>
+
+        <!-- TAB 3: DELETE MENU -->
+        <div class="tab-pane" id="pane-delete">
+          <div class="field" style="max-width:320px;">
+            <label for="del-filter-cat">Фильтр по разделу</label>
+            <select id="del-filter-cat" class="select"></select>
+          </div>
+          <div class="admin-list" id="del-dish-list"></div>
+        </div>
+
+        <!-- TAB 4: MODERATION -->
+        <div class="tab-pane" id="pane-mod">
+          <div style="font-size:0.88rem;color:var(--text-muted);margin-bottom:10px;">
+            Новые отзывы ожидают вашего решения: пропустить на главную или отклонить.
+          </div>
+          <div class="admin-list" id="mod-pending-list"></div>
+
+          <div class="divider-title">Опубликованные отзывы на сайте</div>
+          <div class="admin-list" id="mod-approved-list"></div>
+        </div>
+
+        <!-- TAB 5: SOCIALS & PHONE -->
+        <div class="tab-pane" id="pane-socials">
+          <div class="panel-box">
+            <h4>Номер телефона для связи</h4>
+            <form id="phone-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input id="owner-phone-input" class="input" type="tel" placeholder="+7 (999) 123-45-67" style="flex:1;min-width:200px;" required />
+              <button type="submit" class="btn btn-primary btn-sm">Сохранить номер</button>
+            </form>
+          </div>
+
+          <form id="add-social-form">
+            <div class="field">
+              <label for="social-url-input">Добавить соцсеть (вставьте ссылку)</label>
+              <input id="social-url-input" class="input" type="text" placeholder="Например: t.me/shaurma_klenovo или vk.com/klenovo" required />
+            </div>
+            <div class="social-preview-box" id="social-live-preview"></div>
+            <button type="submit" class="btn btn-primary">Добавить соцсеть на главную</button>
+          </form>
+
+          <div class="divider-title">Активные соцсети</div>
+          <div class="admin-list" id="admin-socials-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const OWNER_PIN = "1234";
+      const STORAGE_KEY = "shaurma_klenovo_v9";
+      const memoryFallback = {};
+
+      const SafeStorage = {
+        get(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return memoryFallback[key] || null; }
+        },
+        set(key, val) {
+          try { window.localStorage.setItem(key, val); } catch (e) { memoryFallback[key] = val; }
+        }
+      };
+
+      /* Monochrome SVG illustrations */
+      function makeDishSvg(label, glyph) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="42%" r="60%">
+              <stop offset="0%" stop-color="#1f1f1f"/>
+              <stop offset="100%" stop-color="#070707"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g)"/>
+          <rect x="28" y="28" width="744" height="544" rx="18" fill="none" stroke="#262626" stroke-width="2"/>
+          <g stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">${glyph}</g>
+          <text x="400" y="510" text-anchor="middle" fill="#7a7a7a" font-family="Arial, sans-serif" font-size="22" letter-spacing="6">${label.toUpperCase()}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const SVG_SHAWARMA = makeDishSvg("ШАУРМА КЛЕНОВО", `
+        <path d="M290 380 L435 165 C455 135 505 155 495 190 L375 415 C355 445 270 410 290 380 Z"/>
+        <path d="M350 285 C390 270 430 295 455 265"/>
+        <path d="M325 335 C365 320 405 345 430 315"/>
+        <circle cx="465" cy="185" r="14"/>
+      `);
+
+      const SVG_PIZZA = makeDishSvg("ПИЦЦА", `
+        <circle cx="400" cy="285" r="140"/>
+        <circle cx="400" cy="285" r="115" stroke-dasharray="10 8"/>
+        <line x1="400" y1="145" x2="400" y2="425"/>
+        <line x1="260" y1="285" x2="540" y2="285"/>
+        <circle cx="355" cy="235" r="14"/>
+        <circle cx="450" cy="245" r="12"/>
+        <circle cx="350" cy="330" r="12"/>
+        <circle cx="445" cy="335" r="15"/>
+      `);
+
+      const SVG_KHACHAPURI = makeDishSvg("ХАЧАПУРИ", `
+        <path d="M225 285 Q400 165 575 285 Q400 405 225 285 Z"/>
+        <path d="M275 285 Q400 205 525 285 Q400 365 275 285 Z"/>
+        <circle cx="400" cy="285" r="34"/>
+      `);
+
+      const SVG_BURGER = makeDishSvg("БУРГЕР", `
+        <path d="M265 255 C265 180 535 180 535 255 Z"/>
+        <rect x="255" y="275" width="290" height="32" rx="14"/>
+        <path d="M260 326 Q295 346 330 326 T400 326 T470 326 T540 326"/>
+        <path d="M270 355 H530 V375 C530 398 510 412 485 412 H315 C290 412 270 398 270 375 Z"/>
+      `);
+
+      const DEFAULT_CATEGORIES = [
+        { id: "cat_shawarma", name: "Шаурма" },
+        { id: "cat_pizza", name: "Пицца" },
+        { id: "cat_khachapuri", name: "Хачапури" },
+        { id: "cat_burgers", name: "Бургеры" }
+      ];
+
+      const DEFAULT_MENU = [
+        {
+          id: "dish_1",
+          categoryId: "cat_shawarma",
+          name: "Классическая на углях",
+          price: 290,
+          weight: "420 г",
+          description: "Сочное куриное бедро с мангала, свежие томаты, огурцы, хрустящая капуста и фирменный чесночный соус в тонком лаваше.",
+          image: SVG_SHAWARMA
+        },
+        {
+          id: "dish_2",
+          categoryId: "cat_shawarma",
+          name: "Сырная Премиум",
+          price: 340,
+          weight: "460 г",
+          description: "Двойная порция тягучего чеддера, курица гриль, маринованный огурчик, печёный перец и сырный соус.",
+          image: SVG_SHAWARMA
+        },
+        {
+          id: "dish_3",
+          categoryId: "cat_pizza",
+          name: "Пепперони",
+          price: 590,
+          weight: "32 см",
+          description: "Тонкое тесто с хрустящим бортиком, соус из протёртых томатов, моцарелла и пикантная пепперони.",
+          image: SVG_PIZZA
+        },
+        {
+          id: "dish_4",
+          categoryId: "cat_pizza",
+          name: "Четыре сыра",
+          price: 620,
+          weight: "32 см",
+          description: "Сливочная основа, моцарелла, чеддер, дорблю и выдержанный пармезан.",
+          image: SVG_PIZZA
+        },
+        {
+          id: "dish_5",
+          categoryId: "cat_khachapuri",
+          name: "По-аджарски",
+          price: 420,
+          weight: "380 г",
+          description: "Румяная лодочка из дрожжевого теста с расплавленным сулугуни, фермерским желтком и сливочным маслом.",
+          image: SVG_KHACHAPURI
+        },
+        {
+          id: "dish_6",
+          categoryId: "cat_khachapuri",
+          name: "По-мегрельски",
+          price: 450,
+          weight: "440 г",
+          description: "Двойной слой имеретинского сыра и сулугуни — внутри и сверху до золотистой корочки.",
+          image: SVG_KHACHAPURI
+        },
+        {
+          id: "dish_7",
+          categoryId: "cat_burgers",
+          name: "Кленово Блэк",
+          price: 440,
+          weight: "360 г",
+          description: "Котлета из мраморной говядины на гриле, чеддер, карамелизированный лук, бекон и дымный соус барбекю.",
+          image: SVG_BURGER
+        },
+        {
+          id: "dish_8",
+          categoryId: "cat_burgers",
+          name: "Чикен Криспи",
+          price: 360,
+          weight: "320 г",
+          description: "Хрустящее куриное филе в панировке, салат айсберг, свежий томат и нежный сливочный соус.",
+          image: SVG_BURGER
+        }
+      ];
+
+      const DEFAULT_REVIEWS = [
+        {
+          id: "rev_1",
+          author: "Дмитрий",
+          rating: 5,
+          text: "Лучшая шаурма в Кленово. Лаваш хрустит, мяса не жалеют, соус отличный!",
+          status: "approved",
+          createdAt: Date.now() - 86400000 * 3
+        },
+        {
+          id: "rev_2",
+          author: "Марина",
+          rating: 5,
+          text: "Брали хачапури по-аджарски и бургер Кленово Блэк. Всё горячее, сочное и очень вкусное.",
+          status: "approved",
+          createdAt: Date.now() - 86400000
+        },
+        {
+          id: "rev_3",
+          author: "Игорь",
+          rating: 5,
+          text: "Сырная шаурма просто топ, заезжаю после работы каждую неделю.",
+          status: "pending",
+          createdAt: Date.now() - 7200000
+        },
+        {
+          id: "rev_4",
+          author: "PromoBot",
+          rating: 1,
+          text: "Заходите на сайт с дешёвыми билетами и скидками 90%!!!",
+          status: "pending",
+          createdAt: Date.now() - 3600000
+        }
+      ];
+
+      const DEFAULT_SOCIALS = [
+        { id: "soc_tg", url: "https://t.me/shaurma_klenovo" },
+        { id: "soc_vk", url: "https://vk.com/shaurma_klenovo" }
+      ];
+
+      const DEFAULT_PHONE = "+7 (999) 123-45-67";
+
+      const state = {
+        isAuthed: false,
+        activeCategoryId: "all",
+        phone: DEFAULT_PHONE,
+        categories: [],
+        menu: [],
+        reviews: [],
+        socials: [],
+        addPhotoData: "",
+        editPhotoData: "",
+        editingSocialId: null,
+        deleteConfirmDishId: null
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function toast(msg) {
+        const wrap = $("#toast-wrap");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
+      }
+
+      function formatWeight(raw) {
+        const val = String(raw == null ? "" : raw).trim();
+        if (!val) return "";
+        if (/^\d+([.,]\d+)?$/.test(val)) {
+          return val + " г";
+        }
+        return val;
+      }
+
+      function normalizePhoneHref(phone) {
+        const cleaned = String(phone || "").replace(/[^\d+]/g, "");
+        return "tel:" + (cleaned || "+79991234567");
+      }
+
+      function normalizeUrl(raw) {
+        let url = String(raw || "").trim();
+        if (!url) return "";
+        if (!/^https?:\/\//i.test(url)) {
+          url = "https://" + url.replace(/^\/+/, "");
+        }
+        return url;
+      }
+
+      function detectSocial(rawUrl) {
+        const url = normalizeUrl(rawUrl).toLowerCase();
+        const iconBase = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+
+        if (url.includes("t.me") || url.includes("telegram.me") || url.includes("telegram.org")) {
+          return { name: "Telegram", icon: iconBase('<path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>') };
+        }
+        if (url.includes("vk.com") || url.includes("vk.ru")) {
+          return { name: "ВКонтакте", icon: iconBase('<path d="M3 7c.2 5.2 2.8 10 8.5 10h.5v-3.5c2 .2 3.4 1.6 4 3.5h3c-.8-2.8-2.7-4.5-4-5.1 1.3-.8 3-2.5 3.4-4.9h-2.7c-.6 2-2.2 3.8-3.7 4V7H9.3v6.5C7.6 13.1 6.3 10.7 6 7H3z"/>') };
+        }
+        if (url.includes("instagram.com") || url.includes("instagr.am")) {
+          return { name: "Instagram", icon: iconBase('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>') };
+        }
+        if (url.includes("wa.me") || url.includes("whatsapp.com")) {
+          return { name: "WhatsApp", icon: iconBase('<path d="M20 11.5A8.5 8.5 0 0 1 7.6 19L3 20l1.1-4.3A8.5 8.5 0 1 1 20 11.5z"/><path d="M9.5 9.5c.4 2 2.5 4.1 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3 .3-7.5-4.2-7.2-7.2L11 7.6l.8 1.8-1.3 1.1z"/>') };
+        }
+        if (url.includes("youtube.com") || url.includes("youtu.be")) {
+          return { name: "YouTube", icon: iconBase('<rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/>') };
+        }
+        if (url.includes("tiktok.com")) {
+          return { name: "TikTok", icon: iconBase('<path d="M14 3v11a4 4 0 1 1-3-3.87"/><path d="M14 3c1 2.5 3 4 6 4"/>') };
+        }
+        if (url.includes("ok.ru") || url.includes("odnoklassniki")) {
+          return { name: "Одноклассники", icon: iconBase('<circle cx="12" cy="7.5" r="3.5"/><path d="M8 14c2.5 1.8 5.5 1.8 8 0"/><path d="M12 15.5L9 20"/><path d="M12 15.5L15 20"/>') };
+        }
+        if (url.includes("rutube.ru")) {
+          return { name: "Rutube", icon: iconBase('<rect x="3" y="4" width="18" height="16" rx="4"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>') };
+        }
+        if (url.includes("dzen.ru") || url.includes("zen.yandex")) {
+          return { name: "Дзен", icon: iconBase('<path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10z"/>') };
+        }
+        if (url.includes("x.com") || url.includes("twitter.com")) {
+          return { name: "X (Twitter)", icon: iconBase('<path d="M4 4l16 16"/><path d="M20 4L4 20"/>') };
+        }
+        if (url.includes("yandex.ru/maps") || url.includes("maps.yandex")) {
+          return { name: "Яндекс Карты", icon: iconBase('<path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>') };
+        }
+        if (url.includes("2gis.ru") || url.includes("go.2gis")) {
+          return { name: "2ГИС", icon: iconBase('<path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>') };
+        }
+        if (url.includes("max.ru")) {
+          return { name: "MAX", icon: iconBase('<path d="M21 12a9 9 0 1 1-4.2-7.6L21 4l-.6 4.2A9 9 0 0 1 21 12z"/>') };
+        }
+        return {
+          name: "Веб-сайт",
+          icon: iconBase('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>')
+        };
+      }
+
+      function compressImage(file, maxDim = 1000, quality = 0.88) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith("image/")) {
+            reject(new Error("Выберите файл изображения"));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Не удалось прочитать файл"));
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Некорректное изображение"));
+            img.onload = () => {
+              let width = img.width;
+              let height = img.height;
+              if (width > maxDim || height > maxDim) {
+                if (width >= height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#080808";
+              ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+              resolve({ dataUrl, width, height, kb });
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function saveData() {
+        SafeStorage.set(STORAGE_KEY, JSON.stringify({
+          phone: state.phone,
+          categories: state.categories,
+          menu: state.menu,
+          reviews: state.reviews,
+          socials: state.socials
+        }));
+      }
+
+      function loadData() {
+        const raw = SafeStorage.get(STORAGE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+              state.categories = parsed.categories;
+              state.menu = Array.isArray(parsed.menu) ? parsed.menu : [...DEFAULT_MENU];
+              state.reviews = Array.isArray(parsed.reviews) ? parsed.reviews : [...DEFAULT_REVIEWS];
+              state.socials = Array.isArray(parsed.socials) ? parsed.socials : [...DEFAULT_SOCIALS];
+              state.phone = parsed.phone || DEFAULT_PHONE;
+              return;
+            }
+          } catch (e) {}
+        }
+        state.categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+        state.menu = DEFAULT_MENU.map((m) => ({ ...m }));
+        state.reviews = DEFAULT_REVIEWS.map((r) => ({ ...r }));
+        state.socials = DEFAULT_SOCIALS.map((s) => ({ ...s }));
+        state.phone = DEFAULT_PHONE;
+        saveData();
+      }
+
+      function getCatName(catId) {
+        const found = state.categories.find((c) => c.id === catId);
+        return found ? found.name : "";
+      }
+
+      function formatDate(ts) {
+        try {
+          return new Date(ts).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function renderPublic() {
+        // Ensure valid activeCategoryId ("all" or existing category)
+        if (state.activeCategoryId !== "all" && !state.categories.some((c) => c.id === state.activeCategoryId)) {
+          state.activeCategoryId = "all";
+        }
+
+        // Category Bar: "Все" first
+        const catBar = $("#category-bar");
+        const allBtn = `<button type="button" class="cat-btn ${state.activeCategoryId === "all" ? "active" : ""}" data-cat="all">Все</button>`;
+        const catBtns = state.categories.map((c) => `
+          <button type="button" class="cat-btn ${c.id === state.activeCategoryId ? "active" : ""}" data-cat="${esc(c.id)}">
+            ${esc(c.name)}
+          </button>
+        `).join("");
+        catBar.innerHTML = allBtn + catBtns;
+
+        // Menu Grid
+        const grid = $("#menu-grid");
+        const isAll = state.activeCategoryId === "all";
+        const dishes = isAll ? state.menu : state.menu.filter((d) => d.categoryId === state.activeCategoryId);
+
+        if (!dishes.length) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <h3>Раздел скоро пополнится</h3>
+              <p>Мы уже готовим новые позиции для этой категории.</p>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = dishes.map((d) => {
+            const catName = getCatName(d.categoryId);
+            const weightText = formatWeight(d.weight);
+            const catTag = isAll && catName ? `<span class="dish-cat-tag">${esc(catName)}</span>` : "";
+            return `
+              <article class="dish-card">
+                <div class="dish-media">
+                  <img src="${esc(d.image || SVG_SHAWARMA)}" alt="${esc(d.name)}" loading="lazy" />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3 class="dish-name">${catTag}<span>${esc(d.name)}</span></h3>
+                    <div class="dish-price">${Number(d.price || 0).toLocaleString("ru-RU")} ₽</div>
+                  </div>
+                  ${weightText ? `<div class="dish-meta"><span class="dish-weight-pill">${esc(weightText)}</span></div>` : ""}
+                  <p class="dish-desc">${esc(d.description)}</p>
+                  <div class="dish-footer">
+                    <button type="button" class="dish-want-btn" data-want-btn="1">Хочу</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+        }
+
+        // Approved Reviews
+        const approved = state.reviews.filter((r) => r.status === "approved");
+        const revList = $("#reviews-list");
+        if (!approved.length) {
+          revList.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <h3>Пока нет отзывов</h3>
+              <p>Будьте первым, кто поделится впечатлением о нашей кухне.</p>
+            </div>
+          `;
+        } else {
+          revList.innerHTML = approved.map((r) => `
+            <article class="review-card">
+              <div class="review-head">
+                <div>
+                  <div class="review-author">${esc(r.author)}</div>
+                  <div class="review-date">${formatDate(r.createdAt)}</div>
+                </div>
+                <div class="stars">${"★".repeat(r.rating || 5)}${"☆".repeat(5 - (r.rating || 5))}</div>
+              </div>
+              <p class="review-text">${esc(r.text)}</p>
+            </article>
+          `).join("");
+        }
+
+        // Contact phone
+        const phoneLink = $("#contact-phone-link");
+        phoneLink.textContent = state.phone;
+        phoneLink.href = normalizePhoneHref(state.phone);
+
+        // Public socials
+        const socWrap = $("#public-socials");
+        if (!state.socials.length) {
+          socWrap.innerHTML = `<span style="color:var(--text-dim);font-size:0.88rem;">Ссылки скоро появятся</span>`;
+        } else {
+          socWrap.innerHTML = state.socials.map((s) => {
+            const info = detectSocial(s.url);
+            return `
+              <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="social-chip">
+                ${info.icon}
+                <span>${esc(info.name)}</span>
+              </a>
+            `;
+          }).join("");
+        }
+
+        // Pending reviews badges
+        const pendingCount = state.reviews.filter((r) => r.status === "pending").length;
+        const hBadge = $("#header-pending-badge");
+        const tBadge = $("#tab-pending-badge");
+        hBadge.textContent = pendingCount;
+        tBadge.textContent = pendingCount;
+        hBadge.style.display = pendingCount > 0 ? "inline-flex" : "none";
+        tBadge.style.display = pendingCount > 0 ? "inline-flex" : "none";
+      }
+
+      function renderAdminSelects() {
+        const catOpts = state.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+        const allOpt = `<option value="all">Все разделы</option>` + catOpts;
+
+        const addSel = $("#add-cat");
+        const prevAdd = addSel.value;
+        addSel.innerHTML = catOpts;
+        if (state.categories.some((c) => c.id === prevAdd)) addSel.value = prevAdd;
+
+        const editSel = $("#edit-cat");
+        const prevEdit = editSel.value;
+        editSel.innerHTML = catOpts;
+        if (state.categories.some((c) => c.id === prevEdit)) editSel.value = prevEdit;
+
+        const editFilter = $("#edit-filter-cat");
+        const prevEF = editFilter.value || "all";
+        editFilter.innerHTML = allOpt;
+        editFilter.value = prevEF === "all" || state.categories.some((c) => c.id === prevEF) ? prevEF : "all";
+
+        const delFilter = $("#del-filter-cat");
+        const prevDF = delFilter.value || "all";
+        delFilter.innerHTML = allOpt;
+        delFilter.value = prevDF === "all" || state.categories.some((c) => c.id === prevDF) ? prevDF : "all";
+      }
+
+      function renderAdminLists() {
+        // Edit dish list
+        const ef = $("#edit-filter-cat").value || "all";
+        const editDishes = ef === "all" ? state.menu : state.menu.filter((d) => d.categoryId === ef);
+        $("#edit-dish-list").innerHTML = editDishes.length ? editDishes.map((d) => `
+          <div class="admin-item">
+            <div class="admin-item-left">
+              <img class="admin-thumb" src="${esc(d.image || SVG_SHAWARMA)}" alt="" />
+              <div class="admin-item-info">
+                <div class="admin-item-title">${esc(d.name)}</div>
+                <div class="admin-item-sub">${esc(getCatName(d.categoryId))} • ${Number(d.price).toLocaleString("ru-RU")} ₽ ${d.weight ? "• " + esc(formatWeight(d.weight)) : ""}</div>
+              </div>
+            </div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-action="edit-dish" data-id="${esc(d.id)}">Изменить</button>
+            </div>
+          </div>
+        `).join("") : `<div class="empty-state">Блюд в этом разделе пока нет</div>`;
+
+        // Delete dish list
+        const df = $("#del-filter-cat").value || "all";
+        const delDishes = df === "all" ? state.menu : state.menu.filter((d) => d.categoryId === df);
+        $("#del-dish-list").innerHTML = delDishes.length ? delDishes.map((d) => {
+          const confirming = state.deleteConfirmDishId === d.id;
+          return `
+            <div class="admin-item">
+              <div class="admin-item-left">
+                <img class="admin-thumb" src="${esc(d.image || SVG_SHAWARMA)}" alt="" />
+                <div class="admin-item-info">
+                  <div class="admin-item-title">${esc(d.name)}</div>
+                  <div class="admin-item-sub">${esc(getCatName(d.categoryId))} • ${Number(d.price).toLocaleString("ru-RU")} ₽</div>
+                </div>
+              </div>
+              <div class="admin-item-actions">
+                ${confirming ? `
+                  <button type="button" class="btn btn-danger btn-sm" data-action="confirm-del-dish" data-id="${esc(d.id)}">Точно удалить</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-del-dish">Отмена</button>
+                ` : `
+                  <button type="button" class="btn btn-danger btn-sm" data-action="ask-del-dish" data-id="${esc(d.id)}">Удалить</button>
+                `}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">Нет позиций для удаления</div>`;
+
+        // Moderation pending
+        const pending = state.reviews.filter((r) => r.status === "pending");
+        $("#mod-pending-list").innerHTML = pending.length ? pending.map((r) => `
+          <div class="admin-item">
+            <div class="admin-item-info" style="flex:1;">
+              <div class="admin-item-title">${esc(r.author)} • ${"★".repeat(r.rating || 5)}</div>
+              <div class="admin-item-sub" style="margin-top:4px;color:#d4d4d4;">${esc(r.text)}</div>
+            </div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="approve-rev" data-id="${esc(r.id)}">Пропустить</button>
+              <button type="button" class="btn btn-danger btn-sm" data-action="reject-rev" data-id="${esc(r.id)}">Отклонить</button>
+            </div>
+          </div>
+        `).join("") : `<div class="empty-state">Новых отзывов на модерацию нет</div>`;
+
+        // Moderation approved
+        const approved = state.reviews.filter((r) => r.status === "approved");
+        $("#mod-approved-list").innerHTML = approved.length ? approved.map((r) => `
+          <div class="admin-item">
+            <div class="admin-item-info" style="flex:1;">
+              <div class="admin-item-title">${esc(r.author)} • ${"★".repeat(r.rating || 5)}</div>
+              <div class="admin-item-sub" style="margin-top:4px;">${esc(r.text)}</div>
+            </div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn btn-danger btn-sm" data-action="reject-rev" data-id="${esc(r.id)}">Удалить</button>
+            </div>
+          </div>
+        `).join("") : `<div class="empty-state">Опубликованных отзывов пока нет</div>`;
+
+        // Phone input
+        $("#owner-phone-input").value = state.phone;
+
+        // Socials list with Edit & Delete
+        $("#admin-socials-list").innerHTML = state.socials.length ? state.socials.map((s) => {
+          const info = detectSocial(s.url);
+          if (state.editingSocialId === s.id) {
+            return `
+              <div class="admin-item">
+                <div class="social-edit-row">
+                  <div style="display:flex;align-items:center;gap:10px;" id="edit-soc-preview-${esc(s.id)}">
+                    ${info.icon}
+                    <strong>${esc(info.name)}</strong>
+                  </div>
+                  <input type="text" class="input" id="edit-soc-input-${esc(s.id)}" value="${esc(s.url)}" data-edit-soc="${esc(s.id)}" />
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-action="save-social" data-id="${esc(s.id)}">Сохранить</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit-social">Отмена</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="admin-item">
+              <div class="admin-item-left">
+                ${info.icon}
+                <div class="admin-item-info">
+                  <div class="admin-item-title">${esc(info.name)}</div>
+                  <div class="admin-item-sub">${esc(s.url)}</div>
+                </div>
+              </div>
+              <div class="admin-item-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit-social" data-id="${esc(s.id)}">Изменить</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="del-social" data-id="${esc(s.id)}">Удалить</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">Активных соцсетей пока нет</div>`;
+      }
+
+      function updateSocialPreview() {
+        const val = $("#social-url-input").value.trim();
+        const box = $("#social-live-preview");
+        if (!val) {
+          box.innerHTML = `<span style="font-size:0.86rem;color:var(--text-dim);">Введите ссылку — площадка и иконка определятся автоматически</span>`;
+          return;
+        }
+        const info = detectSocial(val);
+        box.innerHTML = `
+          ${info.icon}
+          <div>
+            <div style="font-weight:700;font-size:0.94rem;">${esc(info.name)}</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${esc(normalizeUrl(val))}</div>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderPublic();
+        renderAdminSelects();
+        renderAdminLists();
+        updateSocialPreview();
+      }
+
+      /* Smooth scroll to Contacts + highlight on "Хочу" click */
+      let pulseTimer = null;
+      $("#menu-grid").addEventListener("click", (e) => {
+        if (!e.target.closest("[data-want-btn]")) return;
+        const contactsSection = $("#contacts");
+        const contactsGrid = $("#contacts-grid");
+        contactsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        contactsGrid.classList.remove("highlight-pulse");
+        void contactsGrid.offsetWidth;
+        contactsGrid.classList.add("highlight-pulse");
+        clearTimeout(pulseTimer);
+        pulseTimer = setTimeout(() => {
+          contactsGrid.classList.remove("highlight-pulse");
+        }, 1600);
+      });
+
+      /* Public category switching */
+      $("#category-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        state.activeCategoryId = btn.dataset.cat;
+        renderPublic();
+      });
+
+      /* Public review rating picker */
+      let selectedRating = 5;
+      $("#rating-picker").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rate]");
+        if (!btn) return;
+        selectedRating = Number(btn.dataset.rate);
+        document.querySelectorAll("#rating-picker .star-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.rate) === selectedRating);
+        });
+      });
+
+      /* Public review submit */
+      $("#review-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const author = $("#rev-name").value.trim();
+        const text = $("#rev-text").value.trim();
+        if (!author || !text) return;
+        state.reviews.unshift({
+          id: "rev_" + Date.now(),
+          author,
+          rating: selectedRating,
+          text,
+          status: "pending",
+          createdAt: Date.now()
+        });
+        saveData();
+        renderAll();
+        e.target.reset();
+        selectedRating = 5;
+        document.querySelectorAll("#rating-picker .star-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.rate) === 5);
+        });
+        toast("Отзыв отправлен на модерацию");
+      });
+
+      /* Modals & Auth */
+      function openLoginModal() {
+        if (state.isAuthed) {
+          openAdminModal();
+          return;
+        }
+        $("#login-error").classList.remove("show");
+        $("#pin-input").value = "";
+        $("#login-modal").classList.add("open");
+        $("#pin-input").focus();
+      }
+
+      function closeLoginModal() {
+        $("#login-modal").classList.remove("open");
+      }
+
+      function openAdminModal() {
+        renderAll();
+        $("#admin-modal").classList.add("open");
+      }
+
+      function closeAdminModal() {
+        $("#admin-modal").classList.remove("open");
+      }
+
+      $("#open-profile-btn").addEventListener("click", openLoginModal);
+      $("#close-login").addEventListener("click", closeLoginModal);
+      $("#login-modal").addEventListener("click", (e) => {
+        if (e.target === $("#login-modal")) closeLoginModal();
+      });
+
+      $("#login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if ($("#pin-input").value.trim() === OWNER_PIN) {
+          state.isAuthed = true;
+          closeLoginModal();
+          openAdminModal();
+        } else {
+          $("#login-error").classList.add("show");
+        }
+      });
+
+      $("#demo-login-btn").addEventListener("click", () => {
+        state.isAuthed = true;
+        closeLoginModal();
+        openAdminModal();
+      });
+
+      $("#close-admin").addEventListener("click", closeAdminModal);
+      $("#admin-modal").addEventListener("click", (e) => {
+        if (e.target === $("#admin-modal")) closeAdminModal();
+      });
+
+      $("#logout-btn").addEventListener("click", () => {
+        state.isAuthed = false;
+        closeAdminModal();
+        toast("Вы вышли из профиля");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLoginModal();
+          closeAdminModal();
+        }
+      });
+
+      /* Admin Tabs */
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + tab));
+        });
+      });
+
+      /* Add / Delete Categories inside Add Dish tab */
+      $("#toggle-add-cat").addEventListener("click", () => {
+        $("#del-cat-box").classList.remove("open");
+        $("#add-cat-box").classList.toggle("open");
+        $("#new-cat-name").focus();
+      });
+
+      $("#cancel-add-cat").addEventListener("click", () => {
+        $("#add-cat-box").classList.remove("open");
+        $("#new-cat-name").value = "";
+      });
+
+      $("#confirm-add-cat").addEventListener("click", () => {
+        const name = $("#new-cat-name").value.trim();
+        if (!name) return;
+        const created = { id: "cat_" + Date.now(), name };
+        state.categories.push(created);
+        saveData();
+        renderAll();
+        $("#add-cat").value = created.id;
+        $("#new-cat-name").value = "";
+        $("#add-cat-box").classList.remove("open");
+        toast(`Раздел «${name}» добавлен`);
+      });
+
+      $("#toggle-del-cat").addEventListener("click", () => {
+        $("#add-cat-box").classList.remove("open");
+        if (state.categories.length <= 1) {
+          toast("Нельзя удалить последний оставшийся раздел");
+          return;
+        }
+        const catId = $("#add-cat").value;
+        const cat = state.categories.find((c) => c.id === catId);
+        const count = state.menu.filter((d) => d.categoryId === catId).length;
+        $("#del-cat-msg").textContent = `Удалить раздел «${cat ? cat.name : ""}»${count ? ` вместе с ${count} блюд(ами)` : ""}?`;
+        $("#del-cat-box").classList.add("open");
+      });
+
+      $("#cancel-del-cat").addEventListener("click", () => {
+        $("#del-cat-box").classList.remove("open");
+      });
+
+      $("#confirm-del-cat").addEventListener("click", () => {
+        if (state.categories.length <= 1) return;
+        const catId = $("#add-cat").value;
+        state.menu = state.menu.filter((d) => d.categoryId !== catId);
+        state.categories = state.categories.filter((c) => c.id !== catId);
+        if (state.activeCategoryId === catId) {
+          state.activeCategoryId = "all";
+        }
+        saveData();
+        renderAll();
+        $("#del-cat-box").classList.remove("open");
+        toast("Раздел удалён");
+      });
+
+      /* Dropzones */
+      function bindDropzone(zoneSel, inputSel, previewSel, imgSel, infoSel, onReady) {
+        const zone = $(zoneSel);
+        const input = $(inputSel);
+
+        const handleFile = async (file) => {
+          if (!file) return;
+          try {
+            const res = await compressImage(file);
+            $(imgSel).src = res.dataUrl;
+            $(infoSel).textContent = `${res.width}×${res.height}px • ${res.kb} КБ`;
+            $(previewSel).classList.add("show");
+            onReady(res.dataUrl);
+          } catch (err) {
+            toast(err.message || "Ошибка загрузки фото");
+          }
+        };
+
+        zone.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          input.click();
+        });
+        input.addEventListener("change", () => handleFile(input.files[0]));
+        zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dragover"); });
+        zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("dragover");
+          handleFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      bindDropzone("#add-dropzone", "#add-photo-input", "#add-photo-preview", "#add-preview-img", "#add-preview-info", (url) => {
+        state.addPhotoData = url;
+      });
+
+      $("#clear-add-photo").addEventListener("click", () => {
+        state.addPhotoData = "";
+        $("#add-photo-input").value = "";
+        $("#add-photo-preview").classList.remove("show");
+      });
+
+      bindDropzone("#edit-dropzone", "#edit-photo-input", "#edit-photo-preview", "#edit-preview-img", "#edit-preview-info", (url) => {
+        state.editPhotoData = url;
+      });
+
+      /* Add Dish */
+      $("#add-dish-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const categoryId = $("#add-cat").value;
+        const name = $("#add-name").value.trim();
+        const price = Number($("#add-price").value);
+        const weight = formatWeight($("#add-weight").value);
+        const description = $("#add-desc").value.trim();
+        if (!categoryId || !name || !price || !description) return;
+
+        state.menu.push({
+          id: "dish_" + Date.now(),
+          categoryId,
+          name,
+          price,
+          weight,
+          description,
+          image: state.addPhotoData || SVG_SHAWARMA
+        });
+        saveData();
+        renderAll();
+        e.target.reset();
+        $("#add-cat").value = categoryId;
+        state.addPhotoData = "";
+        $("#add-photo-preview").classList.remove("show");
+        toast("Блюдо добавлено в меню");
+      });
+
+      /* Filters & Edit Dish */
+      $("#edit-filter-cat").addEventListener("change", renderAdminLists);
+      $("#del-filter-cat").addEventListener("change", renderAdminLists);
+
+      $("#cancel-edit-dish").addEventListener("click", () => {
+        $("#edit-dish-form").style.display = "none";
+        state.editPhotoData = "";
+      });
+
+      $("#edit-dish-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = $("#edit-id").value;
+        const dish = state.menu.find((d) => d.id === id);
+        if (!dish) return;
+        dish.categoryId = $("#edit-cat").value;
+        dish.name = $("#edit-name").value.trim();
+        dish.price = Number($("#edit-price").value);
+        dish.weight = formatWeight($("#edit-weight").value);
+        dish.description = $("#edit-desc").value.trim();
+        if (state.editPhotoData) dish.image = state.editPhotoData;
+        saveData();
+        renderAll();
+        $("#edit-dish-form").style.display = "none";
+        state.editPhotoData = "";
+        toast("Блюдо обновлено");
+      });
+
+      /* Phone save */
+      $("#phone-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = $("#owner-phone-input").value.trim();
+        if (!val) return;
+        state.phone = val;
+        saveData();
+        renderAll();
+        toast("Номер телефона обновлён");
+      });
+
+      /* Social add & preview */
+      $("#social-url-input").addEventListener("input", updateSocialPreview);
+
+      $("#add-social-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = normalizeUrl($("#social-url-input").value);
+        if (!url) return;
+        state.socials.push({ id: "soc_" + Date.now(), url });
+        saveData();
+        renderAll();
+        $("#social-url-input").value = "";
+        updateSocialPreview();
+        toast("Соцсеть добавлена");
+      });
+
+      /* Delegated actions inside Admin Body */
+      $(".admin-body").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === "edit-dish") {
+          const d = state.menu.find((x) => x.id === id);
+          if (!d) return;
+          $("#edit-id").value = d.id;
+          $("#edit-cat").value = d.categoryId;
+          $("#edit-name").value = d.name;
+          $("#edit-price").value = d.price;
+          $("#edit-weight").value = d.weight || "";
+          $("#edit-desc").value = d.description || "";
+          state.editPhotoData = "";
+          $("#edit-preview-img").src = d.image || SVG_SHAWARMA;
+          $("#edit-preview-info").textContent = "Текущее фото";
+          $("#edit-photo-preview").classList.add("show");
+          $("#edit-dish-form").style.display = "block";
+          $("#edit-dish-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        if (action === "ask-del-dish") {
+          state.deleteConfirmDishId = id;
+          renderAdminLists();
+        }
+        if (action === "cancel-del-dish") {
+          state.deleteConfirmDishId = null;
+          renderAdminLists();
+        }
+        if (action === "confirm-del-dish") {
+          state.deleteConfirmDishId = null;
+          state.menu = state.menu.filter((d) => d.id !== id);
+          saveData();
+          renderAll();
+          toast("Блюдо удалено");
+        }
+
+        if (action === "approve-rev") {
+          const r = state.reviews.find((x) => x.id === id);
+          if (r) {
+            r.status = "approved";
+            saveData();
+            renderAll();
+            toast("Отзыв опубликован на сайте");
+          }
+        }
+        if (action === "reject-rev") {
+          state.reviews = state.reviews.filter((x) => x.id !== id);
+          saveData();
+          renderAll();
+          toast("Отзыв удалён");
+        }
+
+        if (action === "edit-social") {
+          state.editingSocialId = id;
+          renderAdminLists();
+          const inp = $(`#edit-soc-input-${id}`);
+          if (inp) inp.focus();
+        }
+        if (action === "cancel-edit-social") {
+          state.editingSocialId = null;
+          renderAdminLists();
+        }
+        if (action === "save-social") {
+          const inp = $(`#edit-soc-input-${id}`);
+          if (!inp || !inp.value.trim()) return;
+          const s = state.socials.find((x) => x.id === id);
+          if (s) {
+            s.url = normalizeUrl(inp.value.trim());
+            state.editingSocialId = null;
+            saveData();
+            renderAll();
+            toast("Ссылка обновлена");
+          }
+        }
+        if (action === "del-social") {
+          state.socials = state.socials.filter((x) => x.id !== id);
+          saveData();
+          renderAll();
+          toast("Соцсеть удалена");
+        }
+      });
+
+      /* Live icon preview & Enter/Escape while editing social link */
+      $(".admin-body").addEventListener("input", (e) => {
+        const id = e.target.dataset && e.target.dataset.editSoc;
+        if (!id) return;
+        const info = detectSocial(e.target.value);
+        const prev = $(`#edit-soc-preview-${id}`);
+        if (prev) prev.innerHTML = `${info.icon}<strong>${esc(info.name)}</strong>`;
+      });
+
+      $(".admin-body").addEventListener("keydown", (e) => {
+        const id = e.target.dataset && e.target.dataset.editSoc;
+        if (!id) return;
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const val = e.target.value.trim();
+          const s = state.socials.find((x) => x.id === id);
+          if (val && s) {
+            s.url = normalizeUrl(val);
+            state.editingSocialId = null;
+            saveData();
+            renderAll();
+            toast("Ссылка обновлена");
+          }
+        } else if (e.key === "Escape") {
+          state.editingSocialId = null;
+          renderAdminLists();
+        }
+      });
+
+      /* Init */
+      loadData();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
