@@ -1782,7 +1782,7 @@
             if (!cat) { cat = { id: "cat_" + uuid(), name: r.category || "Шаурма" }; state.categories.push(cat); }
             return { id: r.id, categoryId: cat.id, name: r.name, price: Number(r.price), weight: r.weight || "", description: r.description || "", image: r.image_url || SVG_SHAWARMA };
           });
-          if (!state.menu.length) state.menu = DEFAULT_MENU.map(m => ({...m, id: uuid()}));
+          // Пустое меню — допустимое состояние: не восстанавливаем удалённые блюда автоматически.
           const { data: reviews, error: reviewError } = await supabase.from("reviews").select("id,author_name,rating,message,status,created_at").order("created_at", { ascending: false });
           if (!reviewError) state.reviews = (reviews || []).map(r => ({ id:r.id, author:r.author_name, rating:r.rating, text:r.message, status:r.status, createdAt:new Date(r.created_at).getTime() }));
           dataReady = true;
@@ -2433,12 +2433,29 @@
           renderAdminLists();
         }
         if (action === "confirm-del-dish") {
-          state.deleteConfirmDishId = null;
-          supabase.from("menu_items").delete().eq("id", id).then(({error}) => { if (error) toast("Ошибка удаления блюда"); });
-          state.menu = state.menu.filter((d) => d.id !== id);
-          saveData();
-          renderAll();
-          toast("Блюдо удалено");
+          (async () => {
+            state.deleteConfirmDishId = null;
+            const { data: deletedRows, error } = await supabase
+              .from("menu_items")
+              .delete()
+              .eq("id", id)
+              .select("id");
+            if (error) {
+              console.error("Supabase delete menu item error:", error);
+              toast("Не удалось удалить блюдо: " + (error.message || "ошибка базы"));
+              renderAdminLists();
+              return;
+            }
+            if (!deletedRows || deletedRows.length === 0) {
+              toast("База не подтвердила удаление. Проверьте вход администратора и обновите страницу.");
+              await loadData();
+              return;
+            }
+            state.menu = state.menu.filter((d) => d.id !== id);
+            await saveData();
+            renderAll();
+            toast("Блюдо удалено с сайта");
+          })();
         }
 
         if (action === "approve-rev") {
