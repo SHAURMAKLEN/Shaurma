@@ -1733,6 +1733,9 @@
 
       async function uploadMenuImage(dataUrl) {
         if (!dataUrl || !dataUrl.startsWith("data:image/")) return dataUrl || null;
+        // Встроенные SVG-иллюстрации по умолчанию остаются локальными; в Storage
+        // загружаются только реальные фотографии, предварительно сжатые в JPEG.
+        if (dataUrl.startsWith("data:image/svg+xml")) return null;
         const blob = await (await fetch(dataUrl)).blob();
         const path = `${uuid()}.jpg`;
         const { error } = await supabase.storage.from("menu-images").upload(path, blob, { contentType: "image/jpeg", upsert: false });
