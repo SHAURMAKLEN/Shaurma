@@ -1308,8 +1308,8 @@
             </div>
 
             <div class="field">
-              <label for="add-desc">Описание блюда</label>
-              <textarea id="add-desc" class="textarea" placeholder="Состав, соус, особенности приготовления..." maxlength="400" required></textarea>
+              <label for="add-desc">Описание блюда (необязательно)</label>
+              <textarea id="add-desc" class="textarea" placeholder="Можно оставить пустым" maxlength="400"></textarea>
             </div>
 
             <div class="field">
@@ -1365,8 +1365,8 @@
               </div>
             </div>
             <div class="field">
-              <label for="edit-desc">Описание</label>
-              <textarea id="edit-desc" class="textarea" required></textarea>
+              <label for="edit-desc">Описание (необязательно)</label>
+              <textarea id="edit-desc" class="textarea"></textarea>
             </div>
             <div class="field">
               <label>Заменить фото (необязательно)</label>
@@ -2327,7 +2327,7 @@
         const price = Number($("#add-price").value);
         const weight = formatWeight($("#add-weight").value);
         const description = $("#add-desc").value.trim();
-        if (!categoryId || !name || !price || !description) return;
+        if (!categoryId || !name || !price) return;
 
         state.menu.push({
           id: "dish_" + Date.now(),
